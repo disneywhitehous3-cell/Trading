@@ -10,8 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from momentum_scan import get
 
 RISK, CAPITAL, HOLD = 50, 5000, 12  # HOLD = 12 five-minute bars
-COST = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0015  # round trip: spread + slippage
-FEE = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0      # round trip, dollars
+COST = float(sys.argv[2]) if len(sys.argv) > 2 and "monthly" not in sys.argv[0] else 0.0015  # round trip: spread + slippage
+FEE = float(sys.argv[3]) if len(sys.argv) > 3 and "monthly" not in sys.argv[0] else 2.0      # round trip, dollars
 U = """AAPL MSFT NVDA AMZN META GOOGL TSLA AVGO AMD NFLX PLTR COIN HOOD SOFI MSTR SMCI ARM MU INTC QCOM MRVL
 ORCL CRM ADBE NOW SNOW DDOG NET CRWD ZS PANW OKTA MDB SHOP SQ XYZ PYPL AFRM UPST UBER LYFT ABNB DASH RBLX U SNAP
 PINS SPOT ROKU DKNG RIVN LCID NIO XPEV LI BABA JD PDD BIDU F GM BA CAT GE DIS NKE SBUX MCD WMT TGT COST HD LOW
