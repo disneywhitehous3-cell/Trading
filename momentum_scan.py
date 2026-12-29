@@ -33,6 +33,8 @@ def premarket(symbol):
     path = f"/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=5m&range=1d&includePrePost=true"
     r = get(path)["chart"]["result"][0]
     meta, quote = r["meta"], r["indicators"]["quote"][0]
+    if "high" not in quote:  # no trades yet this session
+        return None
     pre = meta["currentTradingPeriod"]["pre"]
     bars = [(t, h, c) for t, h, c in zip(r.get("timestamp", []), quote["high"], quote["close"])
             if c and h and pre["start"] <= t < pre["end"]]
